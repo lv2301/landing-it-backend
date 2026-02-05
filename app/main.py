@@ -195,9 +195,7 @@ async def add_security_headers(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"  # Prevenir MIME type sniffing
     response.headers["X-Frame-Options"] = "DENY"  # Prevenir clickjacking
     response.headers["X-XSS-Protection"] = "1; mode=block"  # XSS protection
-    
-    # No revelar versión de servidor
-    response.headers.pop("server", None)
+
     
     return response
 
